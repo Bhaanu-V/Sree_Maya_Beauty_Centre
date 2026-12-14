@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="58" fill="#151515" stroke="#C5A45B" stroke-width="2.5" />
+  <circle cx="60" cy="60" r="51" stroke="#C5A45B" stroke-width="0.75" stroke-opacity="0.5" />
+  <g stroke="#C5A45B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Center lotus petal -->
+    <path d="M60 22C67 34 69 49 60 66C51 49 53 34 60 22Z" fill="#C5A45B" fill-opacity="0.18" />
+    <!-- Inner left & right petals -->
+    <path d="M58 65C43 56 36 42 40 29C49 36 55 49 58 65Z" fill="#C5A45B" fill-opacity="0.12" />
+    <path d="M62 65C77 56 84 42 80 29C71 36 65 49 62 65Z" fill="#C5A45B" fill-opacity="0.12" />
+    <!-- Outer petals -->
+    <path d="M56 69C38 68 25 58 24 44C36 46 47 54 56 69Z" />
+    <path d="M64 69C82 68 95 58 96 44C84 46 73 54 64 69Z" />
+    <!-- Lotus base -->
+    <path d="M32 76C42 71 78 71 88 76" />
+    <path d="M40 83C52 80 68 80 80 83" stroke-opacity="0.75" />
+    <!-- Crown accent dot -->
+    <circle cx="60" cy="15.5" r="1.8" fill="#C5A45B" stroke="none" />
+  </g>
+</svg>
