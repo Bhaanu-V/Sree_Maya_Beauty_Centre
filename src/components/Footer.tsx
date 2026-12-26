@@ -54,7 +54,7 @@ export function Footer({ onSelectCategory }: FooterProps) {
                 href={siteConfig.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Sree Maya Beauty Centre Instagram"
+                aria-label={`${siteConfig.name} official website`}
                 className="h-10 w-10 border border-[#C5A45B]/45 flex items-center justify-center text-[#C5A45B] hover:bg-[#C5A45B] hover:text-[#151515] transition-colors"
               >
                 <Instagram className="h-4 w-4" aria-hidden="true" />
@@ -63,14 +63,14 @@ export function Footer({ onSelectCategory }: FooterProps) {
                 href={buildGeneralEnquiryUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Sree Maya Beauty Centre WhatsApp"
+                aria-label={`${siteConfig.name} WhatsApp`}
                 className="h-10 w-10 border border-[#C5A45B]/45 flex items-center justify-center text-[#C5A45B] hover:bg-[#C5A45B] hover:text-[#151515] transition-colors"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={buildTelUrl()}
-                aria-label="Call Sree Maya Beauty Centre"
+                aria-label={`Call ${siteConfig.name}`}
                 className="h-10 w-10 border border-[#C5A45B]/45 flex items-center justify-center text-[#C5A45B] hover:bg-[#C5A45B] hover:text-[#151515] transition-colors"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />

@@ -5,7 +5,7 @@ import { imageAssets } from '../config/images';
  * Sample Product Catalogue.
  *
  * All entries below are clearly marked with `isSample: true` until the actual
- * Sree Maya Beauty Centre store inventory is confirmed.
+ * INSYRAA store inventory is confirmed.
  * Rules enforced:
  * - No prices
  * - No stock quantities or availability labels

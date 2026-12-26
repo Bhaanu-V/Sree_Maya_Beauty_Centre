@@ -27,7 +27,7 @@ export const brands: Brand[] = [
     name: 'Sample Cosmetics House',
     tagline: 'Sample Brand Placeholder — Complexion & Colour',
     description:
-      'Placeholder brand representing makeup and colour cosmetics lines carried at Sree Maya Beauty Centre. Replace with verified brand name.',
+      'Placeholder brand representing makeup and colour cosmetics lines carried at INSYRAA. Replace with verified brand name.',
     status: 'sample',
     statusNote: 'Sample Brand Placeholder',
     featuredCategories: ['Makeup', 'Beauty Accessories'],

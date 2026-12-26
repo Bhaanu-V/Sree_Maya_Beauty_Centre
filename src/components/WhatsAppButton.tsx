@@ -1,4 +1,5 @@
 import { MessageCircle } from 'lucide-react';
+import { siteConfig } from '../config/siteConfig';
 import { buildGeneralEnquiryUrl, buildWhatsAppUrl } from '../utils/whatsapp';
 
 interface WhatsAppButtonProps {
@@ -49,7 +50,7 @@ export function FloatingWhatsAppButton() {
       href={buildGeneralEnquiryUrl()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Enquire with Sree Maya Beauty Centre on WhatsApp"
+      aria-label={`Enquire with ${siteConfig.name} on WhatsApp`}
       className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-[#151515] text-white border border-[#C5A45B]/70 px-4 py-3 shadow-lg hover:bg-[#791D38] hover:border-[#C5A45B] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A45B]"
     >
       <MessageCircle className="h-4 w-4 text-[#C5A45B]" aria-hidden="true" />

@@ -1,5 +1,6 @@
 import { Info } from 'lucide-react';
 import type { Brand, Category, Product } from '../types';
+import { siteConfig } from '../config/siteConfig';
 import { ProductCard } from './ProductCard';
 import { ProductFilters, type SortOption } from './ProductFilters';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
@@ -69,7 +70,7 @@ export function ProductSection({
             <strong className="font-semibold text-[#151515]">Sample Catalogue Notice:</strong>{' '}
             Products shown below are sample placeholder entries demonstrating catalogue layout
             and WhatsApp enquiry features. Replace <code className="bg-white/70 px-1.5 py-0.5">src/data/products.ts</code>{' '}
-            with verified Sree Maya Beauty Centre store items.
+            with verified {siteConfig.name} store items.
           </p>
         </div>
 

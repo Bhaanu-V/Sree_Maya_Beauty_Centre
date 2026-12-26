@@ -1,3 +1,4 @@
+import { Gift } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { imageAssets } from '../config/images';
 import { WhatsAppButton } from './WhatsAppButton';
@@ -17,6 +18,7 @@ export function OfferBanner() {
         src={imageAssets.offerBanner.url}
         alt={imageAssets.offerBanner.alt}
         loading="lazy"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover opacity-30 mix-blend-luminosity"
       />
       <div
@@ -38,7 +40,13 @@ export function OfferBanner() {
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="shrink-0 flex items-center gap-4">
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex h-14 w-14 items-center justify-center border border-[#C5A45B]/55 bg-[#151515]/80 animate-spin-360-badge"
+            >
+              <Gift className="h-6 w-6 text-[#C5A45B]" />
+            </div>
             <WhatsAppButton
               label={offerBanner.ctaLabel}
               message={offerBanner.enquiryMessage}

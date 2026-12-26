@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { siteConfig } from '../config/siteConfig';
 
 interface NavbarProps {
   searchQuery: string;
@@ -71,8 +72,8 @@ export function Navbar({
           <Link
             to="/"
             onClick={() => handleNavClick('top')}
-            aria-label="Sree Maya Beauty Centre home"
-            className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A45B]"
+            aria-label={`${siteConfig.name} home`}
+            className="shrink-0 min-h-11 inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A45B]"
           >
             <BrandLogo size="md" tone="light" />
           </Link>

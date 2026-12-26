@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ShieldAlert } from 'lucide-react';
 import { brands } from '../data/brands';
 import { products } from '../data/products';
+import { siteConfig } from '../config/siteConfig';
 import { AnnouncementBar } from '../components/AnnouncementBar';
 import { Navbar } from '../components/Navbar';
 import { ProductCard } from '../components/ProductCard';
@@ -30,7 +31,7 @@ export function BrandCollectionPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F1E8] text-[#151515]">
+    <div className="min-h-screen flex flex-col bg-[#F7F1E8] text-[#151515] animate-page-enter">
       <AnnouncementBar />
       <Navbar
         searchQuery={searchQuery}
@@ -97,7 +98,7 @@ export function BrandCollectionPage() {
                   <div className="shrink-0">
                     <WhatsAppButton
                       label={`Enquire About ${brand.name}`}
-                      message={`Hello Sree Maya Beauty Centre, I would like to enquire about ${brand.name} products available at your store.`}
+                      message={`Hello ${siteConfig.name}, I would like to enquire about ${brand.name} products available at your store.`}
                       variant="gold"
                     />
                   </div>
@@ -114,7 +115,7 @@ export function BrandCollectionPage() {
                   />
                   <p className="leading-relaxed">
                     <strong className="font-semibold">{brand.statusNote}:</strong> Items below are
-                    sample/provisional entries for layout demonstration until Sree Maya Beauty
+                    sample/provisional entries for layout demonstration until {siteConfig.name}
                     Centre confirms exact brand inventory.
                   </p>
                 </div>

@@ -2,7 +2,7 @@ import type { Category } from '../types';
 import { imageAssets } from '../config/images';
 
 /**
- * Editable product categories for Sree Maya Beauty Centre.
+ * Editable product categories for INSYRAA.
  */
 export const categories: Category[] = [
   {

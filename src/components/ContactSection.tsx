@@ -13,7 +13,7 @@ export function ContactSection() {
   const handleQuickWhatsAppSubmit = (e: FormEvent) => {
     e.preventDefault();
     const parts = [
-      `Hello Sree Maya Beauty Centre,`,
+      `Hello ${siteConfig.name},`,
       customerName.trim() ? `My name is ${customerName.trim()}.` : '',
       `Enquiry type: ${enquiryType}.`,
       enquiryNote.trim() ? `Details: ${enquiryNote.trim()}` : 'Please share more details.',
@@ -46,7 +46,7 @@ export function ContactSection() {
             <div className="mt-8 space-y-4">
               <a
                 href={buildWhatsAppUrl(
-                  'Hello Sree Maya Beauty Centre, I would like to connect with your store.'
+                  `Hello ${siteConfig.name}, I would like to connect with your store.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -91,10 +91,10 @@ export function ContactSection() {
                 </span>
                 <div>
                   <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#151515]">
-                    Instagram
+                    Official Website &amp; Social
                   </p>
                   <p className="text-xs text-[#151515]/70 mt-0.5">
-                    {siteConfig.instagramHandle}
+                    insyraa.com &bull; {siteConfig.instagramHandle}
                   </p>
                 </div>
               </a>

@@ -10,13 +10,13 @@ export function buildWhatsAppUrl(message: string): string {
 }
 
 export function buildProductEnquiryUrl(productName: string, brandName: string): string {
-  const message = `Hello Sree Maya Beauty Centre, I am interested in ${productName} from ${brandName}. Please share more details.`;
+  const message = `Hello ${siteConfig.name}, I am interested in ${productName} from ${brandName}. Please share more details.`;
   return buildWhatsAppUrl(message);
 }
 
 export function buildGeneralEnquiryUrl(): string {
   return buildWhatsAppUrl(
-    'Hello Sree Maya Beauty Centre, I would like to enquire about your beauty and cosmetics collection.'
+    `Hello ${siteConfig.name}, I would like to enquire about your curated gifts and beauty collection.`
   );
 }
 

@@ -21,12 +21,13 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
-            <div className="relative bg-[#EFE5D6] border border-[#C5A45B]/35 p-3 sm:p-4">
-              <div className="overflow-hidden aspect-[4/3]">
+            <div className="relative bg-[#EFE5D6] border border-[#C5A45B]/35 p-3 sm:p-4 card-3d-wrap">
+              <div className="overflow-hidden aspect-[4/3] transition-transform duration-500 hover:scale-[1.01]">
                 <img
                   src={imageAssets.about.url}
                   alt={imageAssets.about.alt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -46,10 +47,10 @@ export function AboutSection() {
             </h2>
 
             <p className="mt-6 text-base text-[#151515]/80 leading-relaxed">
-              Welcome to Sree Maya Beauty Centre, your destination for beauty, skincare, haircare
-              and cosmetics in Trichy. We bring together beauty essentials and personal care
-              products for customers looking to explore and discover products that suit their
-              needs.
+              Welcome to {siteConfig.name}, your destination for curated gifts, beauty, skincare,
+              haircare and cosmetics in {siteConfig.city}. We bring together gift-ready essentials
+              and personal care products for customers looking to explore and discover pieces that
+              suit their needs.
             </p>
 
             <p className="mt-4 text-base text-[#151515]/75 leading-relaxed">

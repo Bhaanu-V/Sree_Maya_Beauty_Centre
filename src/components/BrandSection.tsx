@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, ShieldAlert } from 'lucide-react';
 import type { Brand, Product } from '../types';
+import { siteConfig } from '../config/siteConfig';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
+import { Tilt3DCard } from './Tilt3DCard';
 
 interface BrandSectionProps {
   brands: Brand[];
@@ -77,8 +79,8 @@ export function BrandSection({
           <p className="leading-relaxed">
             <strong className="text-[#C5A45B] font-semibold">Store Verification Notice:</strong>{' '}
             VGR is included as a provisional example pending store verification. Other listed
-            brands are clearly labeled sample placeholders ready to be replaced with Sree Maya
-            Beauty Centre&apos;s confirmed brand list.
+            brands are clearly labeled sample placeholders ready to be replaced with {siteConfig.name}&apos;s
+            confirmed brand list.
           </p>
         </div>
 
@@ -102,80 +104,83 @@ export function BrandSection({
               const isSelected = selectedBrandSlug === brand.slug;
 
               return (
-                <article
-                  key={brand.id}
-                  className={`flex flex-col justify-between p-7 border transition-colors duration-200 ${
-                    isSelected
-                      ? 'bg-[#211B1D] border-[#C5A45B]'
-                      : 'bg-[#1C1C1C] border-white/12 hover:border-[#C5A45B]/70'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                      {brand.logoUrl ? (
-                        <img
-                          src={brand.logoUrl}
-                          alt={`${brand.name} logo`}
-                          className="h-10 object-contain"
-                        />
-                      ) : (
-                        <div className="border border-[#C5A45B]/45 px-3.5 py-2 bg-[#151515]">
-                          <span className="font-display text-xl tracking-[0.14em] uppercase text-[#C5A45B] font-semibold">
-                            {brand.name}
+                <Tilt3DCard key={brand.id} maxTilt={4}>
+                  <article
+                    className={`flex flex-col justify-between h-full p-7 border transition-all duration-200 hover:shadow-xl ${
+                      isSelected
+                        ? 'bg-[#211B1D] border-[#C5A45B]'
+                        : 'bg-[#1C1C1C] border-white/12 hover:border-[#C5A45B]/70'
+                    }`}
+                  >
+                    <div className="card-3d-pop">
+                      <div className="flex items-start justify-between gap-3 mb-4">
+                        {brand.logoUrl ? (
+                          <img
+                            src={brand.logoUrl}
+                            alt={`${brand.name} logo`}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-10 object-contain"
+                          />
+                        ) : (
+                          <div className="border border-[#C5A45B]/45 px-3.5 py-2 bg-[#151515]">
+                            <span className="font-display text-xl tracking-[0.14em] uppercase text-[#C5A45B] font-semibold">
+                              {brand.name}
+                            </span>
+                          </div>
+                        )}
+
+                        {brand.status !== 'confirmed' && (
+                          <span
+                            className={`text-[10px] font-medium tracking-[0.14em] uppercase px-2.5 py-1 border ${
+                              brand.status === 'provisional'
+                                ? 'border-[#C5A45B]/50 text-[#C5A45B]'
+                                : 'border-white/25 text-white/70'
+                            }`}
+                          >
+                            {brand.status === 'provisional' ? 'Provisional' : 'Sample'}
                           </span>
-                        </div>
-                      )}
+                        )}
+                      </div>
 
-                      {brand.status !== 'confirmed' && (
-                        <span
-                          className={`text-[10px] font-medium tracking-[0.14em] uppercase px-2.5 py-1 border ${
-                            brand.status === 'provisional'
-                              ? 'border-[#C5A45B]/50 text-[#C5A45B]'
-                              : 'border-white/25 text-white/70'
-                          }`}
-                        >
-                          {brand.status === 'provisional' ? 'Provisional' : 'Sample'}
-                        </span>
-                      )}
+                      <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#E9B8C5]">
+                        {brand.tagline}
+                      </p>
+                      <p className="mt-3 text-sm text-[#F7F1E8]/75 leading-relaxed">
+                        {brand.description}
+                      </p>
+
+                      <div className="mt-4 flex flex-wrap gap-2">
+                        {brand.featuredCategories.map((cat) => (
+                          <span
+                            key={cat}
+                            className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 text-white/80"
+                          >
+                            {cat}
+                          </span>
+                        ))}
+                      </div>
                     </div>
 
-                    <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#E9B8C5]">
-                      {brand.tagline}
-                    </p>
-                    <p className="mt-3 text-sm text-[#F7F1E8]/75 leading-relaxed">
-                      {brand.description}
-                    </p>
+                    <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        to={`/brands/${brand.slug}`}
+                        className="inline-flex items-center gap-2 min-h-11 text-xs font-semibold tracking-[0.16em] uppercase text-[#C5A45B] hover:text-white transition-colors"
+                      >
+                        <span>Brand Collection ({count})</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
 
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {brand.featuredCategories.map((cat) => (
-                        <span
-                          key={cat}
-                          className="text-[11px] bg-white/5 border border-white/10 px-2.5 py-1 text-white/80"
-                        >
-                          {cat}
-                        </span>
-                      ))}
+                      <button
+                        type="button"
+                        onClick={() => onFilterBrandInCatalogue(brand.slug)}
+                        className="min-h-11 text-[11px] font-medium tracking-[0.14em] uppercase text-white/75 hover:text-[#E9B8C5] underline underline-offset-4 cursor-pointer"
+                      >
+                        Filter Below
+                      </button>
                     </div>
-                  </div>
-
-                  <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <Link
-                      to={`/brands/${brand.slug}`}
-                      className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-[#C5A45B] hover:text-white transition-colors"
-                    >
-                      <span>Brand Collection ({count})</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => onFilterBrandInCatalogue(brand.slug)}
-                      className="text-[11px] font-medium tracking-[0.14em] uppercase text-white/75 hover:text-[#E9B8C5] underline underline-offset-4 cursor-pointer"
-                    >
-                      Filter Below
-                    </button>
-                  </div>
-                </article>
+                  </article>
+                </Tilt3DCard>
               );
             })}
           </div>

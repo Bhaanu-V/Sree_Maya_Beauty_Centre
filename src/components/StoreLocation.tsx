@@ -23,7 +23,7 @@ export function StoreLocation() {
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#151515]">
                 {siteConfig.name}
               </h2>
-              <p className="mt-2 text-sm font-medium tracking-[0.12em] uppercase text-[#C5A45B]">
+              <p className="mt-2 text-sm font-semibold tracking-[0.12em] uppercase text-[#791D38]">
                 {siteConfig.city}, {siteConfig.state}, {siteConfig.country}
               </p>
 
@@ -118,7 +118,7 @@ export function StoreLocation() {
               </h3>
               <p className="mt-4 text-sm text-[#F7F1E8]/80 leading-relaxed">
                 Whether you are selecting everyday personal care items or sourcing wholesale
-                beauty products for salons and retail counters, visit Sree Maya Beauty Centre in
+                beauty products for salons and retail counters, visit {siteConfig.name} in
                 Trichy or connect with us directly before your visit.
               </p>
             </div>

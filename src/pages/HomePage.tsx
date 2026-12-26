@@ -128,7 +128,7 @@ export function HomePage() {
   }, [searchQuery, selectedCategory, selectedBrand, onlyNewArrivals, sortBy]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F1E8] text-[#151515]">
+    <div className="min-h-screen flex flex-col bg-[#F7F1E8] text-[#151515] animate-page-enter">
       <AnnouncementBar />
       <Navbar
         searchQuery={searchQuery}

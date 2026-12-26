@@ -73,9 +73,10 @@ export interface BusinessConfig {
   mapsDestination: string;
   instagramHandle: string;
   instagramUrl: string;
+  officialWebsiteUrl?: string;
   /** Set to true once real store phone, WhatsApp, address, and timings are verified. */
   isContactConfirmed: boolean;
-  /** Optional custom logo image path (e.g. '/logo.png'). Falls back to built-in SVG emblem if omitted. */
+  /** Optional custom logo image path (e.g. '/logo-512x512.png'). Falls back to official INSYRAA SVG emblem if omitted. */
   customLogoUrl?: string;
   announcements: string[];
   offerBanner: {
